@@ -1,0 +1,29 @@
+{
+  "name": "fastmcp-fga",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "tsx src/index.ts --project tsconfig.json"
+  },
+  "dependencies": {
+    "@auth0/auth0-api-js": "^1.4.0",
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "@openfga/sdk": "^0.9.2",
+    "dotenv": "^17.2.4",
+    "fastmcp": "^3.32.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^24.8.0",
+    "prettier": "^3.7.4",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3"
+  },
+  "overrides": {
+    "qs": "^6.13.2",
+    "safer-buffer": "^2.1.2"
+  },
+  "private": true
+}

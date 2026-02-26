@@ -1,0 +1,31 @@
+- user: user:*
+  relation: can_use
+  object: tool:get_datetime
+
+- user: role:admin#assignee
+  relation: can_use
+  object: tool:get_whoami
+
+- user: role:admin#assignee
+  relation: can_use
+  object: tool:get_documents
+
+- user: role:admin#assignee
+  relation: can_view_private_documents
+  object: tool:get_documents
+
+- user: role:content_editor#assignee
+  relation: can_use
+  object: tool:get_whoami
+
+- user: role:content_editor#assignee
+  relation: can_use
+  object: tool:get_documents
+
+- user: group:marketing#member
+  relation: assignee
+  object: role:content_editor
+
+- user: group:managers#member
+  relation: assignee
+  object: role:admin
