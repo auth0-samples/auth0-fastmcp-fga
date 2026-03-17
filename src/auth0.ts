@@ -1,8 +1,8 @@
 import type { IncomingMessage } from "http";
 import { ApiClient, getToken } from "@auth0/auth0-api-js";
-import { InvalidTokenError } from "@modelcontextprotocol/sdk/server/auth/errors";
+import { InvalidTokenError } from "@modelcontextprotocol/sdk/server/auth/errors.js";
+import type { AuthInfo } from "@modelcontextprotocol/sdk/server/auth/types.js";
 import { FastMCPAuthSession } from "./types";
-import { getTools } from "./openfga";
 
 const AUTH0_DOMAIN = process.env.AUTH0_DOMAIN as string;
 const AUTH0_AUDIENCE = process.env.AUTH0_AUDIENCE as string;
@@ -44,8 +44,6 @@ export const authenticate = async (
       );
     }
 
-    let availableTools = await getTools(decoded.sub);
-
     return {
       token: accessToken,
       clientId,
@@ -54,7 +52,6 @@ export const authenticate = async (
           ? decoded.scope.split(" ").filter(Boolean)
           : [],
       ...(decoded.exp && { expiresAt: decoded.exp }),
-      availableTools,
       extra: {
         sub: decoded.sub,
         ...(isNonEmptyString(decoded.client_id) && {
@@ -64,7 +61,7 @@ export const authenticate = async (
         ...(isNonEmptyString(decoded.name) && { name: decoded.name }),
         ...(isNonEmptyString(decoded.email) && { email: decoded.email }),
       },
-    } satisfies FastMCPAuthSession;
+    } satisfies AuthInfo;
   } catch (error) {
     console.error(error);
     throw new Response(null, {

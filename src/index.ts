@@ -1,8 +1,8 @@
 import "dotenv/config";
 
 import { FastMCP } from "fastmcp";
-import { registerTools } from "./tools";
-import { authenticate } from "./auth0";
+import { registerTools } from "./tools.js";
+import { authenticate } from "./auth0.js";
 import { FastMCPAuthSession } from "./types";
 
 const PORT = parseInt(process.env.PORT ?? "3001", 10);
