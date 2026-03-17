@@ -1,16 +1,13 @@
 import "dotenv/config";
 
 import { FastMCP } from "fastmcp";
-import { registerTools } from "./tools";
-import { authenticate } from "./auth0";
-import { FastMCPAuthSession } from "./types";
+import { registerTools } from "./tools.js";
 
 const PORT = parseInt(process.env.PORT ?? "3001", 10);
 
-export const server = new FastMCP<FastMCPAuthSession>({
+export const server = new FastMCP({
   name: "FastMCP Auth0 Example Server",
   version: "1.0.0",
-  authenticate,
 });
 
 const start = async () => {
